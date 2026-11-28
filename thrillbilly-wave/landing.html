@@ -4,54 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Thrillbilly Mud Club — billynFLEX</title>
+<title>billynFLEX · Thrillbilly Mud Club</title>
 <style>
-/* Horizon theme colors — scheme-1 dark */
 :root{
-  --bg:#10151a;
-  --fg:#c9d1d9;
-  --fg-heading:#e8edf2;
-  --border:#3a434d;
+  --bnf-ink:#050505;
+  --bnf-panel:#0d0f0e;
+  --bnf-line:rgba(255,255,255,0.08);
+  --bnf-text:#e8ffee;
+  --bnf-muted:#9db8a4;
+  --bnf-glass:rgba(10,13,11,0.16);
   --accent:#8df03c;
   --accent-text:#10240a;
-  --font-body:'Work Sans', sans-serif;
-  --font-heading:'Instrument Sans', sans-serif;
 }
-
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  background:var(--bg);
-  color:var(--fg);
-  font-family:var(--font-body);
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
-
-/* Header */
-header{
-  border-bottom:1px solid var(--border);
-  padding:20px 16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  background:var(--bg);
-}
-
-h1{
-  font-family:var(--font-heading);
-  font-size:1.1rem;
-  letter-spacing:-0.01em;
-  text-transform:none;
-  color:var(--fg-heading);
-}
-
-.sub{
-  font-size:0.85rem;
-  color:#9aa5b1;
-}
+html{font-size:13.5px}
+body{background:var(--bnf-ink);color:var(--bnf-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:#a7ff5e;text-decoration:underline}
+h1,h2,h3{letter-spacing:-0.01em;color:var(--bnf-text)}
+.container{max-width:900px;margin:0 auto}
+.page-title{font-size:1rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;color:var(--bnf-muted)}
+.sub{font-size:0.85rem;color:var(--bnf-muted);margin-bottom:24px}
 
 /* Slideshow */
 .slider{
@@ -63,7 +36,6 @@ h1{
   margin:0 auto 32px auto;
   overflow:hidden;
 }
-
 .slide{
   position:absolute;
   inset:0;
@@ -73,16 +45,13 @@ h1{
   align-items:center;
   justify-content:center;
 }
-
 .slide.active{opacity:1;position:relative}
-
 .slide img{
   width:100%;
   height:100%;
   object-fit:contain;
   background:#000;
 }
-
 .slide-caption{
   position:absolute;
   bottom:24px;
@@ -91,10 +60,8 @@ h1{
   color:#fff;
   text-shadow:0 2px 4px rgba(0,0,0,0.8);
   font-size:0.95rem;
-  font-family:var(--font-heading);
   pointer-events:none;
 }
-
 .arrow{
   position:absolute;
   top:50%;
@@ -112,11 +79,9 @@ h1{
   border-radius:0;
   backdrop-filter:blur(4px);
 }
-
 .arrow:hover{background:rgba(0,0,0,0.8)}
 .arrow.prev{left:16px}
 .arrow.next{right:16px}
-
 .dots{
   position:absolute;
   bottom:14px;
@@ -126,7 +91,6 @@ h1{
   gap:8px;
   z-index:10;
 }
-
 .dot{
   width:8px;height:8px;
   border-radius:50%;
@@ -135,9 +99,7 @@ h1{
   cursor:pointer;
   transition:background 0.3s;
 }
-
 .dot.active{background:#fff}
-
 .progress{
   position:absolute;
   bottom:0;left:0;
@@ -146,272 +108,182 @@ h1{
   width:0%;
   transition:width 15s linear;
 }
-
 .slide.active .progress{width:100%}
 
-/* Section header */
-.section-header{
-  margin:0 16px 16px 16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.section-header h2{
-  font-family:var(--font-heading);
-  font-size:1.25rem;
-  color:var(--fg-heading);
-  letter-spacing:-0.01em;
-}
-
-.view-all{
-  font-size:0.85rem;
-  color:#9aa5b1;
-  text-decoration:none;
-  border:1px solid var(--border);
-  padding:6px 12px;
-  border-radius:0;
-}
-
-.view-all:hover{border-color:#c9d1d9;color:#fff}
+/* Section heading with accent tick (matches theme) */
+.section-heading{font-size:1rem;text-transform:uppercase;letter-spacing:0.1em;margin:32px 0 16px;color:var(--bnf-muted);display:flex;align-items:center;gap:10px}
+.section-heading::before{content:"";width:10px;height:10px;background:var(--accent);clip-path:polygon(0 0,100% 50%,0 100%)}
 
 /* Product grid */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:24px;
-  padding:0 16px 48px 16px;
-}
+.product-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:560px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.product-grid{grid-template-columns:repeat(3,1fr)}}
+.product-card{background:var(--bnf-glass);border:1px solid var(--bnf-line);border-radius:0;overflow:hidden;backdrop-filter:blur(3px);display:flex;flex-direction:column}
+.product-img{width:100%;height:200px;object-fit:cover;background:#000}
+.product-body{padding:12px;flex:1;display:flex;flex-direction:column}
+.product-card h3{font-size:0.95rem;margin-bottom:6px;line-height:1.25}
+.product-price{font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+.product-desc{font-size:0.8rem;color:var(--bnf-muted);margin-bottom:8px;flex:1}
+.variant-chip{display:inline-block;background:rgba(141,240,60,0.1);color:var(--accent);padding:2px 6px;border-radius:0;font-size:0.7rem;margin-right:4px;margin-bottom:4px;border:1px solid var(--bnf-line)}
+.cta{margin-top:10px;padding:8px 14px;background:var(--accent);color:#10240a;border:none;border-radius:0;font-size:0.85rem;cursor:pointer;width:100%}
+.cta:hover{opacity:0.9}
 
-@media (min-width:750px){
-  .grid{grid-template-columns:repeat(4,1fr)}
-}
-
-.card{
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:0;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  height:100%;
-}
-
-.card:hover{border-color:#9aa5b1}
-
-.num{
-  background:#000;
-  color:#fff;
-  width:24px;height:24px;
-  border-radius:0;
-  display:grid;place-items:center;
-  font-weight:bold;
-  font-size:0.75rem;
-  position:absolute;top:8px;left:8px;z-index:2;
-}
-
-.hero-wrap{
-  width:100%;
-  height:320px;
-  background:#0a0e14;
-  overflow:hidden;
-  position:relative;
-  display:block;
-}
-
-.hero{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-  background:#0a0e14;
-  display:block;
-}
-
-.card-body{
-  padding:16px;
-  flex:1;
-  display:flex;
-  flex-direction:column;
-}
-
-h3{
-  font-family:var(--font-heading);
-  font-size:0.95rem;
-  color:var(--fg-heading);
-  margin-bottom:8px;
-  line-height:1.3;
-  font-weight:400;
-}
-
-.desc{
-  font-size:0.8rem;
-  color:#9aa5b1;
-  margin-bottom:12px;
-  line-height:1.4;
-  flex:1;
-}
-
-.meta{
-  font-size:0.75rem;
-  color:#9aa5b1;
-  margin-bottom:12px;
-  line-height:1.4;
-}
-
-.price-row{
-  margin-top:auto;
-  font-family:var(--font-heading);
-  font-size:0.95rem;
-  color:var(--fg-heading);
-  font-weight:400;
-}
-
-.btn-link{
-  display:inline-block;
-  background:transparent;
-  color:#c9d1d9;
-  text-decoration:none;
-  border:1px solid #3a434d;
-  padding:10px 16px;
-  border-radius:0;
-  font-size:0.8rem;
-  text-align:center;
-  margin-top:16px;
-}
-
-.btn-link:hover{background:#8df03c;color:#10240a;border-color:#8df03c}
-
-/* CTA */
-.cta{
-  background:#0a0e14;
-  border:1px solid var(--border);
-  border-radius:0;
-  padding:32px 16px;
-  text-align:center;
-  margin:0 16px 48px 16px;
-}
-
-.cta h2{
-  font-family:var(--font-heading);
-  font-size:1.25rem;
-  color:var(--fg-heading);
-  margin-bottom:8px;
-}
-
-.cta p{
-  font-size:0.9rem;
-  color:#9aa5b1;
-  margin-bottom:16px;
-}
-
-.btn{
-  background:var(--accent);
-  color:var(--accent-text);
-  border:none;
-  padding:12px 32px;
-  border-radius:0;
-  font-size:0.9rem;
-  font-weight:500;
-  cursor:pointer;
-  text-decoration:none;
-  display:inline-block;
-}
-
-.btn:hover{background:#a7ff5e}
+/* Approval */
+.approval{margin-top:32px;padding:16px;background:var(--bnf-glass);border:1px solid var(--bnf-line);border-radius:0;backdrop-filter:blur(3px)}
+.approval h4{font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;color:var(--bnf-muted)}
+.approval p{font-size:0.8rem;color:var(--bnf-muted);margin-bottom:10px}
+button.approve{background:var(--accent);color:#10240a;border:none;padding:10px 18px;border-radius:0;font-weight:bold;cursor:pointer;margin-right:8px}
+button.approve:hover{opacity:0.9}
+button.rework{background:transparent;color:#d00;border:1px solid #d00;padding:10px 18px;border-radius:0;cursor:pointer;margin-right:8px}
+button.rework:hover{background:rgba(214,0,0,0.1)}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Thrillbilly Mud Club</h1>
-  <div class="sub">billynFLEX · Unofficial GTA inspired · off-road mudding merch · not live on Shopify</div>
-</header>
+<div class="container">
+  <header>
+    <div class="page-title">billynFLEX · Thrillbilly Mud Club</div>
+    <div class="sub">Dark theme preview — not live on Shopify · Thrillbilly Mud Club series</div>
+  </header>
 
-<!-- Slideshow -->
-<div class="slider" id="slider">
-  <div class="slide active">
-    <img src="promo-gta.jpg" alt="Thrillbilly Mud Club GTA promo">
-    <div class="slide-caption">Thrillbilly Mud Club — GTA Inspired Promo</div>
-    <div class="progress"></div>
+  <!-- Slideshow: GTA promo first, then all 7 product mockups -->
+  <div class="slider" id="slider">
+    <div class="slide active">
+      <img src="promo-gta.jpg" alt="Thrillbilly Mud Club — GTA Inspired Promo">
+      <div class="slide-caption">Thrillbilly Mud Club — GTA Inspired Promo</div>
+      <div class="progress"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.printify.com/mockup/6b0b1e0fa88b56b20b03523f/18542/102044/thrillbilly-mud-club-unisex-t-shirt.jpg?camera_label=front-2" alt="Unisex T-Shirt">
+      <div class="slide-caption">Unisex T-Shirt — $17.99–$26.99</div>
+      <div class="progress"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.printify.com/mockup/6b0b1e12002156a19e00cc7b/25076/103304/thrillbilly-mud-club-unisex-long-sleeve-t-shirt.jpg?camera_label=front" alt="Unisex Long Sleeve">
+      <div class="slide-caption">Unisex Long Sleeve — $24.99</div>
+      <div class="progress"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.printify.com/mockup/6b0b1e148a39c4b341069cc8/24828/101889/thrillbilly-mud-club-unisex-tank-top.jpg?camera_label=front" alt="Unisex Tank Top">
+      <div class="slide-caption">Unisex Tank Top — $20.99</div>
+      <div class="progress"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.printify.com/mockup/6b0b1e1726d8079555080ad2/61349/112815/thrillbilly-mud-club-womens-crop-top.jpg?camera_label=front" alt="Women's Crop Top">
+      <div class="slide-caption">Women's Crop Top — $20.99</div>
+      <div class="progress"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.printify.com/mockup/6b0b1e1918ff86d80e0f824b/109414/104654/thrillbilly-mud-club-heavyweight-hoodie.jpg?camera_label=front" alt="Heavyweight Hoodie">
+      <div class="slide-caption">Heavyweight Hoodie — $39.99–$44.99</div>
+      <div class="progress"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.printify.com/mockup/6b0b1e1b18ff86d80e0f8255/45747/16654/thrillbilly-mud-club-kiss-cut-sticker.jpg?camera_label=front" alt="Kiss-Cut Sticker">
+      <div class="slide-caption">Kiss-Cut Sticker — $3.99–$5.33</div>
+      <div class="progress"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.printify.com/mockup/6b0b1e1d68f01f44170f79cb/68324/9077/thrillbilly-mud-club-velveteen-plush-blanket.jpg?camera_label=front" alt="Velveteen Blanket">
+      <div class="slide-caption">Velveteen Blanket — $28.64–$45.72</div>
+      <div class="progress"></div>
+    </div>
+    <button class="arrow prev" aria-label="Previous">&#10094;</button>
+    <button class="arrow next" aria-label="Next">&#10095;</button>
   </div>
-  <div class="slide">
-    <img src="https://images.printify.com/mockup/6b0b1e0fa88b56b20b03523f/18542/102044/thrillbilly-mud-club-unisex-t-shirt.jpg?camera_label=front-2" alt="Unisex T-Shirt">
-    <div class="slide-caption">Unisex T-Shirt — $17.99–$26.99</div>
-    <div class="progress"></div>
-  </div>
-  <div class="slide">
-    <img src="https://images.printify.com/mockup/6b0b1e12002156a19e00cc7b/25076/103304/thrillbilly-mud-club-unisex-long-sleeve-t-shirt.jpg?camera_label=front" alt="Unisex Long Sleeve">
-    <div class="slide-caption">Unisex Long Sleeve — $24.99</div>
-    <div class="progress"></div>
-  </div>
-  <div class="slide">
-    <img src="https://images.printify.com/mockup/6b0b1e148a39c4b341069cc8/24828/101889/thrillbilly-mud-club-unisex-tank-top.jpg?camera_label=front" alt="Unisex Tank Top">
-    <div class="slide-caption">Unisex Tank Top — $20.99</div>
-    <div class="progress"></div>
-  </div>
-  <div class="slide">
-    <img src="https://images.printify.com/mockup/6b0b1e1726d8079555080ad2/61349/112815/thrillbilly-mud-club-womens-crop-top.jpg?camera_label=front" alt="Women's Crop Top">
-    <div class="slide-caption">Women's Crop Top — $20.99</div>
-    <div class="progress"></div>
-  </div>
-  <div class="slide">
-    <img src="https://images.printify.com/mockup/6b0b1e1918ff86d80e0f824b/109414/104654/thrillbilly-mud-club-heavyweight-hoodie.jpg?camera_label=front" alt="Heavyweight Hoodie">
-    <div class="slide-caption">Heavyweight Hoodie — $39.99–$44.99</div>
-    <div class="progress"></div>
-  </div>
-  <div class="slide">
-    <img src="https://images.printify.com/mockup/6b0b1e1b18ff86d80e0f8255/45747/16654/thrillbilly-mud-club-kiss-cut-sticker.jpg?camera_label=front" alt="Kiss-Cut Sticker">
-    <div class="slide-caption">Kiss-Cut Sticker — $3.99–$5.33</div>
-    <div class="progress"></div>
-  </div>
-  <div class="slide">
-    <img src="https://images.printify.com/mockup/6b0b1e1d68f01f44170f79cb/68324/9077/thrillbilly-mud-club-velveteen-plush-blanket.jpg?camera_label=front" alt="Velveteen Blanket">
-    <div class="slide-caption">Velveteen Blanket — $28.64–$45.72</div>
-    <div class="progress"></div>
-  </div>
-  <button class="arrow prev" aria-label="Previous">&#10094;</button>
-  <button class="arrow next" aria-label="Next">&#10095;</button>
-</div>
-<div class="dots" id="dots"></div>
+  <div class="dots" id="dots"></div>
 
-<!-- Product grid -->
-<div class="section-header">
-  <h2>Shop the Collection</h2>
-  <a href="#" class="view-all">View all</a>
-</div>
-<div class="grid" id="grid"></div>
+  <div class="section-heading">Thrillbilly Mud Club Series</div>
 
-<!-- CTA -->
-<div class="cta">
-  <h2>View Full Collection</h2>
-  <p>All 7 Thrillbilly Mud Club products — black, white, gray (+orange on tee). Prices match GATOR exactly.</p>
-  <a href="https://billynflex.github.io/billynflex-previews/thrillbilly-wave/" class="btn" target="_blank">Open Product Preview</a>
+  <div class="product-grid">
+    <div class="product-card">
+      <img class="product-img" src="https://images.printify.com/mockup/6b0b1e0fa88b56b20b03523f/18542/102044/thrillbilly-mud-club-unisex-t-shirt.jpg?camera_label=front-2" alt="Thrillbilly Mud Club — Unisex T-Shirt">
+      <div class="product-body">
+        <h3>Thrillbilly Mud Club — Unisex T-Shirt</h3>
+        <div class="product-price">$17.99 – $26.99</div>
+        <div class="product-desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</div>
+        <div><span class="variant-chip">T-Shirt</span><span class="variant-chip">Black/White/Gray</span><span class="variant-chip">Orange (tee only)</span><span class="variant-chip">XS–5XL</span><span class="variant-chip">14 variants</span></div>
+        <button class="cta">View product</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="https://images.printify.com/mockup/6b0b1e12002156a19e00cc7b/25076/103304/thrillbilly-mud-club-unisex-long-sleeve-t-shirt.jpg?camera_label=front" alt="Thrillbilly Mud Club — Unisex Long Sleeve">
+      <div class="product-body">
+        <h3>Thrillbilly Mud Club — Unisex Long Sleeve T-Shirt</h3>
+        <div class="product-price">$24.99</div>
+        <div class="product-desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</div>
+        <div><span class="variant-chip">Long Sleeve</span><span class="variant-chip">Black/White/Gray</span><span class="variant-chip">XS–XL</span><span class="variant-chip">4 variants</span></div>
+        <button class="cta">View product</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="https://images.printify.com/mockup/6b0b1e148a39c4b341069cc8/24828/101889/thrillbilly-mud-club-unisex-tank-top.jpg?camera_label=front" alt="Thrillbilly Mud Club — Unisex Tank Top">
+      <div class="product-body">
+        <h3>Thrillbilly Mud Club — Unisex Tank Top</h3>
+        <div class="product-price">$20.99</div>
+        <div class="product-desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</div>
+        <div><span class="variant-chip">Tank Top</span><span class="variant-chip">Black/White/Gray</span><span class="variant-chip">XS–XL</span><span class="variant-chip">3 variants</span></div>
+        <button class="cta">View product</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="https://images.printify.com/mockup/6b0b1e1726d8079555080ad2/61349/112815/thrillbilly-mud-club-womens-crop-top.jpg?camera_label=front" alt="Thrillbilly Mud Club — Women's Crop Top">
+      <div class="product-body">
+        <h3>Thrillbilly Mud Club — Women's Crop Top</h3>
+        <div class="product-price">$20.99</div>
+        <div class="product-desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</div>
+        <div><span class="variant-chip">Crop Top</span><span class="variant-chip">Black/White</span><span class="variant-chip">S–2XL</span><span class="variant-chip">1 variant</span></div>
+        <button class="cta">View product</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="https://images.printify.com/mockup/6b0b1e1918ff86d80e0f824b/109414/104654/thrillbilly-mud-club-heavyweight-hoodie.jpg?camera_label=front" alt="Thrillbilly Mud Club — Heavyweight Hoodie">
+      <div class="product-body">
+        <h3>Thrillbilly Mud Club — Heavyweight Hoodie</h3>
+        <div class="product-price">$39.99 – $44.99</div>
+        <div class="product-desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</div>
+        <div><span class="variant-chip">Hoodie</span><span class="variant-chip">Black/White/Gray</span><span class="variant-chip">S–5XL</span><span class="variant-chip">16 variants</span></div>
+        <button class="cta">View product</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="https://images.printify.com/mockup/6b0b1e1b18ff86d80e0f8255/45747/16654/thrillbilly-mud-club-kiss-cut-sticker.jpg?camera_label=front" alt="Thrillbilly Mud Club — Kiss-Cut Sticker">
+      <div class="product-body">
+        <h3>Thrillbilly Mud Club — Kiss-Cut Sticker</h3>
+        <div class="product-price">$3.99 – $5.33</div>
+        <div class="product-desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</div>
+        <div><span class="variant-chip">Sticker</span><span class="variant-chip">2″–6″</span><span class="variant-chip">8 variants</span></div>
+        <button class="cta">View product</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="https://images.printify.com/mockup/6b0b1e1d68f01f44170f79cb/68324/9077/thrillbilly-mud-club-velveteen-plush-blanket.jpg?camera_label=front" alt="Thrillbilly Mud Club — Velveteen Blanket">
+      <div class="product-body">
+        <h3>Thrillbilly Mud Club — Velveteen Plush Blanket</h3>
+        <div class="product-price">$28.64 – $45.72</div>
+        <div class="product-desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</div>
+        <div><span class="variant-chip">Blanket</span><span class="variant-chip">30×40″ – 60×80″</span><span class="variant-chip">3 variants</span></div>
+        <button class="cta">View product</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="approval">
+    <h4>Thrillbilly Mud Club Collection — Preview Approval</h4>
+    <p>Slideshow: GTA promo image first, then all 7 product mockups. Left/right arrows clickable, auto-advance every 15 seconds, pause on hover.</p>
+    <p>Product grid: all 7 products with real logo-on-garment mockups, GATOR-matched pricing, Vendor billynFLEX.</p>
+    <button class="approve">Approve 1-7</button>
+    <button class="rework">Rework</button>
+  </div>
 </div>
 
 <script>
-const frontMockups = {
-  tee: 'https://images.printify.com/mockup/6b0b1e0fa88b56b20b03523f/18542/102044/thrillbilly-mud-club-unisex-t-shirt.jpg?camera_label=front-2',
-  ls: 'https://images.printify.com/mockup/6b0b1e12002156a19e00cc7b/25076/103304/thrillbilly-mud-club-unisex-long-sleeve-t-shirt.jpg?camera_label=front',
-  tank: 'https://images.printify.com/mockup/6b0b1e148a39c4b341069cc8/24828/101889/thrillbilly-mud-club-unisex-tank-top.jpg?camera_label=front',
-  crop: 'https://images.printify.com/mockup/6b0b1e1726d8079555080ad2/61349/112815/thrillbilly-mud-club-womens-crop-top.jpg?camera_label=front',
-  hood: 'https://images.printify.com/mockup/6b0b1e1918ff86d80e0f824b/109414/104654/thrillbilly-mud-club-heavyweight-hoodie.jpg?camera_label=front',
-  stk: 'https://images.printify.com/mockup/6b0b1e1b18ff86d80e0f8255/45747/16654/thrillbilly-mud-club-kiss-cut-sticker.jpg?camera_label=front',
-  blkt: 'https://images.printify.com/mockup/6b0b1e1d68f01f44170f79cb/68324/9077/thrillbilly-mud-club-velveteen-plush-blanket.jpg?camera_label=front',
-};
-
-const products = [
-  {key:'tee',title:'Unisex T-Shirt',variants:14,price:'$17.99–$26.99',id:'6b0b1e0fa88b56b20b03523f'},
-  {key:'ls',title:'Unisex Long Sleeve',variants:4,price:'$24.99',id:'6b0b1e12002156a19e00cc7b'},
-  {key:'tank',title:'Unisex Tank Top',variants:3,price:'$20.99',id:'6b0b1e148a39c4b341069cc8'},
-  {key:'crop',title:"Women's Crop Top",variants:1,price:'$20.99',id:'6b0b1e1726d8079555080ad2'},
-  {key:'hood',title:'Heavyweight Hoodie',variants:16,price:'$39.99–$44.99',id:'6b0b1e1918ff86d80e0f824b'},
-  {key:'stk',title:'Kiss-Cut Sticker',variants:8,price:'$3.99–$5.33',id:'6b0b1e1b18ff86d80e0f8255'},
-  {key:'blkt',title:'Velveteen Blanket',variants:3,price:'$28.64–$45.72',id:'6b0b1e1d68f01f44170f79cb'},
-];
-
 const slides = document.querySelectorAll('.slide');
 const dotsContainer = document.getElementById('dots');
 let current = 0;
@@ -448,29 +320,6 @@ resetTimer();
 
 document.getElementById('slider').addEventListener('mouseenter', () => clearInterval(timer));
 document.getElementById('slider').addEventListener('mouseleave', resetTimer);
-
-const grid = document.getElementById('grid');
-products.forEach((p,i) => {
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = `
-    <div class="num">${i+1}</div>
-    <div class="hero-wrap">
-      <img class="hero" src="${frontMockups[p.key]}" alt="${p.title} mockup" loading="lazy">
-    </div>
-    <div class="card-body">
-      <h3>${p.title}</h3>
-      <p class="desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</p>
-      <div class="meta">
-        <strong>Printify ID:</strong> ${p.id}<br>
-        <strong>Variants:</strong> ${p.variants} enabled
-      </div>
-      <div class="price-row">${p.price}</div>
-      <a href="https://billynflex.github.io/billynflex-previews/thrillbilly-wave/#card-${i+1}" class="btn-link" target="_blank">View details</a>
-    </div>
-  `;
-  grid.appendChild(card);
-});
 </script>
 </body>
 </html>
