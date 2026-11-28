@@ -15,9 +15,9 @@ h1{font-size:1.15rem;letter-spacing:0.08em;text-transform:uppercase}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media (min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .num{background:#000;color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:0.85rem;position:absolute;top:10px;left:10px;z-index:2}
-.card .hero{width:100%;height:200px;object-fit:contain;background:#eee;position:relative;display:block}
+.card .hero{width:100%;height:220px;object-fit:cover;background:#eee;position:relative;display:block}
 .card .body{padding:12px;flex:1;display:flex;flex-direction:column}
 h2{font-size:0.95rem;margin-bottom:6px;line-height:1.25}
 .desc{font-size:0.78rem;color:var(--muted);margin-bottom:8px;flex:1}
@@ -25,7 +25,7 @@ h2{font-size:0.95rem;margin-bottom:6px;line-height:1.25}
 table.variants{width:100%;border-collapse:collapse;font-size:0.7rem;margin-bottom:6px}
 table.variants th{text-align:left;border-bottom:1px solid var(--bd);padding:3px 4px;color:var(--muted)}
 table.variants td{border-bottom:1px solid #eee;padding:2px 4px}
-table.variants td:nth-child(2),table.variants td:nth-child(3){text-align:right}
+table.variants td:nth-child(2),table.variants td:nth-child(3),table.variants td:nth-child(4){text-align:right}
 .note{font-size:0.7rem;color:#888;margin-top:auto}
 .action{margin-top:12px;text-align:center}
 button{background:#000;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:0.9rem;cursor:pointer}
@@ -38,11 +38,11 @@ button:hover{background:#333}
   <h1>THRILLBILLY MUD CLUB — preview + approval</h1>
   <div class="sub">billynFLEX · Printify drafts · black/white/gray (+orange on tee) · not live on Shopify</div>
 </header>
-<p class="legend">One card per product. Hero = logo mockup from Printify. Prices match GATOR exactly. Vendor will be billynFLEX on publish.</p>
+<p class="legend">One card per product. Hero = real Printify merchandise mockup (logo on product). Prices match GATOR exactly. Vendor will be billynFLEX on publish.</p>
 <div class="grid">
 <div class="card" id="card-1">
   <div class="num">1</div>
-  <img class="hero" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/27043229/d6eff9a3-61a0-40b5-aefb-5440bb819e95" alt="Thrillbilly Mud Club — Unisex T-Shirt logo mockup" loading="lazy">
+  <img class="hero" src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/11/20261128191849-1f1eb608-a622-6324-8ca7-12f41a84780c.png" alt="Thrillbilly Mud Club — Unisex T-Shirt mockup" loading="lazy">
   <div class="body">
     <h2>Thrillbilly Mud Club — Unisex T-Shirt</h2>
     <p class="desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo — orange THRILLBILLY with black/grey borders, MUD CLUB in white with thin black outline. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</p>
@@ -61,7 +61,7 @@ button:hover{background:#333}
 </div>
 <div class="card" id="card-2">
   <div class="num">2</div>
-  <img class="hero" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/27043229/d6eff9a3-61a0-40b5-aefb-5440bb819e95" alt="Thrillbilly Mud Club — Unisex Long Sleeve T-Shirt logo mockup" loading="lazy">
+  <img class="hero" src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/11/20261128191853-1f1eb608-ce0f-6aee-8b30-7ad617f39192.png" alt="Thrillbilly Mud Club — Unisex Long Sleeve T-Shirt mockup" loading="lazy">
   <div class="body">
     <h2>Thrillbilly Mud Club — Unisex Long Sleeve T-Shirt</h2>
     <p class="desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo — orange THRILLBILLY with black/grey borders, MUD CLUB in white with thin black outline. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</p>
@@ -80,7 +80,7 @@ button:hover{background:#333}
 </div>
 <div class="card" id="card-3">
   <div class="num">3</div>
-  <img class="hero" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/27043229/d6eff9a3-61a0-40b5-aefb-5440bb819e95" alt="Thrillbilly Mud Club — Unisex Tank Top logo mockup" loading="lazy">
+  <img class="hero" src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/11/20261128191856-1f1eb608-e4ae-61ec-a125-6ab55547409f.png" alt="Thrillbilly Mud Club — Unisex Tank Top mockup" loading="lazy">
   <div class="body">
     <h2>Thrillbilly Mud Club — Unisex Tank Top</h2>
     <p class="desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo — orange THRILLBILLY with black/grey borders, MUD CLUB in white with thin black outline. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</p>
@@ -99,7 +99,7 @@ button:hover{background:#333}
 </div>
 <div class="card" id="card-4">
   <div class="num">4</div>
-  <img class="hero" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/27043229/d6eff9a3-61a0-40b5-aefb-5440bb819e95" alt="Thrillbilly Mud Club — Women's Crop Top logo mockup" loading="lazy">
+  <img class="hero" src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/11/20261128191858-1f1eb608-fb38-6e80-b1e3-92e646517fdb.png" alt="Thrillbilly Mud Club — Women's Crop Top mockup" loading="lazy">
   <div class="body">
     <h2>Thrillbilly Mud Club — Women's Crop Top</h2>
     <p class="desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo — orange THRILLBILLY with black/grey borders, MUD CLUB in white with thin black outline. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</p>
@@ -118,7 +118,7 @@ button:hover{background:#333}
 </div>
 <div class="card" id="card-5">
   <div class="num">5</div>
-  <img class="hero" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/27043229/d6eff9a3-61a0-40b5-aefb-5440bb819e95" alt="Thrillbilly Mud Club — Heavyweight Hoodie logo mockup" loading="lazy">
+  <img class="hero" src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/11/20261128191902-1f1eb609-1db1-6e3a-b8d5-0e33a2c81834.png" alt="Thrillbilly Mud Club — Heavyweight Hoodie mockup" loading="lazy">
   <div class="body">
     <h2>Thrillbilly Mud Club — Heavyweight Hoodie</h2>
     <p class="desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo — orange THRILLBILLY with black/grey borders, MUD CLUB in white with thin black outline. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</p>
@@ -137,7 +137,7 @@ button:hover{background:#333}
 </div>
 <div class="card" id="card-6">
   <div class="num">6</div>
-  <img class="hero" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/27043229/d6eff9a3-61a0-40b5-aefb-5440bb819e95" alt="Thrillbilly Mud Club — Kiss-Cut Sticker logo mockup" loading="lazy">
+  <img class="hero" src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/11/20261128191904-1f1eb609-33e8-6ef6-a09f-e2f92f8a3842.png" alt="Thrillbilly Mud Club — Kiss-Cut Sticker mockup" loading="lazy">
   <div class="body">
     <h2>Thrillbilly Mud Club — Kiss-Cut Sticker</h2>
     <p class="desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo — orange THRILLBILLY with black/grey borders, MUD CLUB in white with thin black outline. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</p>
@@ -156,7 +156,7 @@ button:hover{background:#333}
 </div>
 <div class="card" id="card-7">
   <div class="num">7</div>
-  <img class="hero" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/27043229/d6eff9a3-61a0-40b5-aefb-5440bb819e95" alt="Thrillbilly Mud Club — Velveteen Plush Blanket logo mockup" loading="lazy">
+  <img class="hero" src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/11/20261128191906-1f1eb609-4301-6514-b872-7630e2d8f31c.png" alt="Thrillbilly Mud Club — Velveteen Plush Blanket mockup" loading="lazy">
   <div class="body">
     <h2>Thrillbilly Mud Club — Velveteen Plush Blanket</h2>
     <p class="desc">Unofficial GTA inspired. Thrillbilly Mud Club off-road mudding logo — orange THRILLBILLY with black/grey borders, MUD CLUB in white with thin black outline. Standalone billynFLEX exclusive — no series, no repeats. ALL SALES FINAL.</p>
